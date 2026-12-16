@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sensibilisation à la cybersécurité</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --warn: #f59e0b;
+      --warn-soft: #fffbeb;
+      --ok: #10b981;
+      --radius: 18px;
+      --shadow: 0 20px 45px -20px rgba(15, 23, 42, .45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #1e293b 0%, #0f172a 60%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 32px 18px 60px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    /* --- Bandeau d'alerte --- */
+    .alert {
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 34px 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .alert::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px 200px at 90% -30%, rgba(255,255,255,.25), transparent);
+      pointer-events: none;
+    }
+    .alert .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      margin-bottom: 16px;
+    }
+    .alert h1 {
+      font-size: clamp(24px, 5vw, 34px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .alert p { font-size: 16px; opacity: .97; max-width: 56ch; }
+    .icon { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; }
+
+    /* --- Cartes --- */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-top: 22px;
+    }
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card h2 .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--primary);
+    }
+    .lead { color: var(--ink-soft); margin-bottom: 20px; }
+
+    /* --- Grille de conseils --- */
+    .tips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .tip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .tip:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -14px rgba(15,23,42,.5); }
+    .tip .emoji { font-size: 22px; }
+    .tip h3 { font-size: 15px; margin: 8px 0 4px; }
+    .tip p { font-size: 14px; color: var(--ink-soft); }
+
+    /* --- Encadré données --- */
+    .privacy {
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 22px;
+    }
+    .privacy .emoji { font-size: 22px; }
+    .privacy strong { display: block; margin-bottom: 2px; }
+    .privacy p { font-size: 14px; }
+
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13px;
+      margin-top: 30px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 560px) {
+      .tips { grid-template-columns: 1fr; }
+      .alert, .card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+
+    <section class="alert">
+      <span class="badge">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        Exercice de sensibilisation
+      </span>
+      <h1>Attention — ceci était une simulation de phishing&nbsp;!</h1>
+      <p>
+        Le mail que tu viens d'ouvrir faisait partie d'un exercice pédagogique de
+        sensibilisation à la cybersécurité. Rassure-toi : aucun piège réel, aucune
+        donnée collectée. L'objectif est simplement de t'aider à repérer les mails frauduleux.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span> Ce qu'il faut toujours vérifier</h2>
+      <p class="lead">
+        Avant de cliquer sur un lien, prends toujours le temps de vérifier
+        <strong>l'expéditeur</strong>, <strong>l'adresse du site</strong> et
+        <strong>la légitimité du message</strong>. Voici les réflexes clés 👇
+      </p>
+
+      <div class="tips">
+        <div class="tip">
+          <div class="emoji">📧</div>
+          <h3>L'adresse de l'expéditeur</h3>
+          <p>Le <em>nom affiché</em> peut être trompeur. Regarde l'adresse réelle derrière : un domaine bizarre doit t'alerter.</p>
+        </div>
+        <div class="tip">
+          <div class="emoji">🔗</div>
+          <h3>La destination du lien</h3>
+          <p>Survole le lien (sans cliquer) pour voir l'URL réelle. Elle ne correspond pas au site attendu&nbsp;? Méfiance.</p>
+        </div>
+        <div class="tip">
+          <div class="emoji">⏰</div>
+          <h3>Le sentiment d'urgence</h3>
+          <p>« Agissez immédiatement », « votre compte va être suspendu »… La pression est une technique classique de manipulation.</p>
+        </div>
+        <div class="tip">
+          <div class="emoji">✍️</div>
+          <h3>Les fautes et le ton</h3>
+          <p>Fautes d'orthographe, formule de politesse générique (« Cher client »), mise en page approximative : autant d'indices.</p>
+        </div>
+        <div class="tip">
+          <div class="emoji">🔒</div>
+          <h3>Les demandes sensibles</h3>
+          <p>Un organisme sérieux ne te demandera jamais ton mot de passe ou tes coordonnées bancaires par mail.</p>
+        </div>
+        <div class="tip">
+          <div class="emoji">🤔</div>
+          <h3>Le doute &gt; le clic</h3>
+          <p>En cas de doute, n'utilise pas le lien : va directement sur le site officiel en tapant son adresse toi-même.</p>
+        </div>
+      </div>
+
+      <div class="privacy">
+        <div class="emoji">🛡️</div>
+        <div>
+          <strong>Tes données sont protégées</strong>
+          <p>Cette simulation n'enregistre qu'un identifiant anonyme et l'heure du clic, à des fins pédagogiques. Aucun mot de passe, aucune donnée bancaire ni information personnelle n'est collecté.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Exercice réalisé dans le cadre d'un TP de cybersécurité.<br />
+      Merci de ta participation — on en reparle de vive voix&nbsp;! 🙂
+    </footer>
+
+  </main>
+
+  <script>
+    /* ------------------------------------------------------------------
+       Suivi pédagogique ANONYME.
+       À l'étape 3, on remplacera la valeur ci-dessous par l'URL de notre
+       Google Apps Script. Tant qu'elle reste vide, rien n'est envoyé.
+       On n'enregistre QUE : l'identifiant anonyme (?id=P1), le type
+       d'appareil (mobile/ordinateur) et l'heure. Aucune donnée personnelle.
+    ------------------------------------------------------------------ */
+    const TRACKING_URL = "https://script.google.com/macros/s/AKfycbxkWrykQNxxzOfATutM-JGWwk1SM4OHt5cmO3ZbjESn1q_kHtDqKpfjerd-r0baLzQM/exec";
+
+    (function () {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id") || "inconnu";
+        const device = window.matchMedia("(max-width: 820px)").matches || /Mobi|Android|iPhone/i.test(navigator.userAgent)
+          ? "mobile" : "ordinateur";
+
+        if (!TRACKING_URL) return; // pas encore branché
+
+        // Balise image : simple, fiable, sans problème de CORS.
+        const beacon = new Image();
+        beacon.src = TRACKING_URL
+          + "?id=" + encodeURIComponent(id)
+          + "&device=" + encodeURIComponent(device)
+          + "&t=" + Date.now();
+      } catch (e) { /* on échoue en silence : la page reste pédagogique */ }
+    })();
+  </script>
+</body>
+</html>
