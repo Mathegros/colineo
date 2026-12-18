@@ -136,6 +136,17 @@
       line-height: 1.5;
     }
 
+    /* --- Panneau "ce que ton clic a révélé" --- */
+    .reveal h2 { color: #92400e; }
+    .data { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 6px; }
+    .data-row {
+      display: flex; justify-content: space-between; gap: 14px; align-items: baseline;
+      background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 12px 14px; font-size: 14px;
+    }
+    .data-row span { color: var(--ink-soft); }
+    .data-row b { color: var(--ink); font-weight: 600; text-align: right; word-break: break-word; max-width: 62%; }
+    .note { font-size: 13px; color: var(--ink-soft); margin-top: 14px; }
+
     @media (max-width: 560px) {
       .tips { grid-template-columns: 1fr; }
       .alert, .card { padding: 24px 20px; }
@@ -153,8 +164,9 @@
       <h1>Attention — ceci était une simulation de phishing&nbsp;!</h1>
       <p>
         Le mail que tu viens d'ouvrir faisait partie d'un exercice pédagogique de
-        sensibilisation à la cybersécurité. Rassure-toi : aucun piège réel, aucune
-        donnée collectée. L'objectif est simplement de t'aider à repérer les mails frauduleux.
+        sensibilisation à la cybersécurité. Rassure-toi : on ne t'a jamais demandé
+        ton mot de passe ni tes coordonnées bancaires. Mais regarde plus bas tout ce
+        que ce <strong>simple clic</strong> a déjà révélé sur toi… automatiquement.
       </p>
     </section>
 
@@ -199,13 +211,38 @@
         </div>
       </div>
 
-      <div class="privacy">
-        <div class="emoji">🛡️</div>
-        <div>
-          <strong>Tes données sont protégées</strong>
-          <p>Cette simulation n'enregistre qu'un identifiant anonyme et l'heure du clic, à des fins pédagogiques. Aucun mot de passe, aucune donnée bancaire ni information personnelle n'est collecté.</p>
-        </div>
+    </section>
+
+    <section class="card reveal">
+      <h2><span class="dot" style="background:var(--warn)"></span> 🔎 Ce qu'un simple clic a révélé sur toi</h2>
+      <p class="lead">
+        Tu n'as rien tapé, rien validé. Pourtant, en ouvrant cette page, ton
+        navigateur a transmis <strong>automatiquement</strong> tout ceci — exactement
+        comme il le ferait à n'importe quel site, y compris un vrai site malveillant&nbsp;:
+      </p>
+      <div class="data">
+        <div class="data-row"><span>🌐 Adresse IP</span><b id="d-ip">…</b></div>
+        <div class="data-row"><span>📍 Localisation (via l'IP)</span><b id="d-lieu">…</b></div>
+        <div class="data-row"><span>🏢 Fournisseur d'accès</span><b id="d-fai">—</b></div>
+        <div class="data-row"><span>🧭 Navigateur</span><b id="d-nav">—</b></div>
+        <div class="data-row"><span>💻 Système</span><b id="d-os">—</b></div>
+        <div class="data-row"><span>📱 Modèle d'appareil</span><b id="d-modele">—</b></div>
+        <div class="data-row"><span>🖥️ Résolution d'écran</span><b id="d-res">—</b></div>
+        <div class="data-row"><span>🗣️ Langue</span><b id="d-langue">—</b></div>
+        <div class="data-row"><span>🕓 Fuseau horaire</span><b id="d-fuseau">—</b></div>
+        <div class="data-row"><span>🛰️ Position GPS précise</span><b id="d-gps">(autorisation…)</b></div>
       </div>
+      <p class="note" id="gps-note">
+        Ta position précise (GPS) nécessite ton autorisation — c'est pour ça qu'un
+        navigateur te la demande. Mais ta <strong>ville</strong> est déjà connue via
+        ton adresse IP, <strong>sans aucune autorisation</strong>.
+      </p>
+      <p class="note">
+        🛡️ <strong>À propos de ces données :</strong> elles sont enregistrées
+        uniquement pour cet exercice et seront <strong>supprimées après le debrief</strong>.
+        Aucun mot de passe ni donnée bancaire n'est collecté. Le but est de te montrer
+        concrètement ce qu'un clic expose.
+      </p>
     </section>
 
     <footer>
@@ -217,30 +254,117 @@
 
   <script>
     /* ------------------------------------------------------------------
-       Suivi pédagogique ANONYME.
-       À l'étape 3, on remplacera la valeur ci-dessous par l'URL de notre
-       Google Apps Script. Tant qu'elle reste vide, rien n'est envoyé.
-       On n'enregistre QUE : l'identifiant anonyme (?id=P1), le type
-       d'appareil (mobile/ordinateur) et l'heure. Aucune donnée personnelle.
+       DÉMONSTRATION PÉDAGOGIQUE — TP cybersécurité.
+       On collecte les métadonnées que le navigateur transmet AUTOMATIQUEMENT
+       (IP/localisation approx., navigateur, OS, appareil, écran, langue,
+       fuseau...) + la position GPS SI l'utilisateur l'autorise. Tout est
+       affiché à l'écran pour la personne, et envoyé au Google Apps Script
+       pour le debrief. JAMAIS de mot de passe ni de donnée bancaire.
     ------------------------------------------------------------------ */
     const TRACKING_URL = "https://script.google.com/macros/s/AKfycbxkWrykQNxxzOfATutM-JGWwk1SM4OHt5cmO3ZbjESn1q_kHtDqKpfjerd-r0baLzQM/exec";
 
     (function () {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const id = params.get("id") || "inconnu";
-        const device = window.matchMedia("(max-width: 820px)").matches || /Mobi|Android|iPhone/i.test(navigator.userAgent)
-          ? "mobile" : "ordinateur";
+      const params = new URLSearchParams(location.search);
+      const id = params.get("id") || "inconnu";
+      const isMobile = matchMedia("(max-width: 820px)").matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+      const device = isMobile ? "mobile" : "ordinateur";
 
-        if (!TRACKING_URL) return; // pas encore branché
+      const set = (elId, val) => {
+        const el = document.getElementById(elId);
+        if (el) el.textContent = (val === undefined || val === null || val === "") ? "—" : val;
+      };
 
-        // Balise image : simple, fiable, sans problème de CORS.
-        const beacon = new Image();
-        beacon.src = TRACKING_URL
-          + "?id=" + encodeURIComponent(id)
-          + "&device=" + encodeURIComponent(device)
-          + "&t=" + Date.now();
-      } catch (e) { /* on échoue en silence : la page reste pédagogique */ }
+      const nav = navigator, scr = screen;
+      const fp = {
+        ua: nav.userAgent || "",
+        res: (scr.width && scr.height) ? (scr.width + "×" + scr.height + " @" + (window.devicePixelRatio || 1) + "x") : "",
+        vp: innerWidth + "×" + innerHeight,
+        langue: nav.language || "",
+        fuseau: (Intl.DateTimeFormat().resolvedOptions().timeZone) || "",
+        coeurs: nav.hardwareConcurrency || "",
+        ram: nav.deviceMemory || "",
+        tactile: (nav.maxTouchPoints > 0) ? "oui" : "non",
+        cnx: (nav.connection && nav.connection.effectiveType) || "",
+        ref: document.referrer || ""
+      };
+
+      function parseUA(ua) {
+        let b = "Inconnu", o = "Inconnu";
+        if (/Edg\//.test(ua)) b = "Edge"; else if (/OPR\/|Opera/.test(ua)) b = "Opera";
+        else if (/Chrome\//.test(ua)) b = "Chrome"; else if (/Firefox\//.test(ua)) b = "Firefox";
+        else if (/Safari\//.test(ua)) b = "Safari";
+        if (/Windows NT 10/.test(ua)) o = "Windows 10/11"; else if (/Windows/.test(ua)) o = "Windows";
+        else if (/Android/.test(ua)) o = "Android"; else if (/iPhone|iPad|iOS/.test(ua)) o = "iOS";
+        else if (/Mac OS X/.test(ua)) o = "macOS"; else if (/Linux/.test(ua)) o = "Linux";
+        return { b, o };
+      }
+      const pu = parseUA(fp.ua);
+      let navigateur = pu.b, os = pu.o, modele = "";
+
+      set("d-nav", navigateur);
+      set("d-os", os);
+      set("d-res", fp.res);
+      set("d-langue", fp.langue);
+      set("d-fuseau", fp.fuseau);
+      set("d-ip", "recherche…");
+      set("d-lieu", "recherche…");
+
+      // Client Hints : modèle d'appareil (surtout Android/Chromium)
+      const chPromise = (nav.userAgentData && nav.userAgentData.getHighEntropyValues)
+        ? nav.userAgentData.getHighEntropyValues(["model", "platform", "platformVersion"]).then(v => {
+            if (v.model) { modele = v.model; set("d-modele", modele); }
+            if (v.platform) { os = v.platform + (v.platformVersion ? " " + v.platformVersion : ""); set("d-os", os); }
+          }).catch(() => {})
+        : Promise.resolve();
+
+      // Localisation via IP — automatique, SANS autorisation (https, sans clé)
+      const geo = { ip: "", ville: "", region: "", pays: "", fai: "" };
+      const ipPromise = fetch("https://ipwho.is/").then(r => r.json()).then(d => {
+        if (d && d.success !== false) {
+          geo.ip = d.ip || ""; geo.ville = d.city || ""; geo.region = d.region || "";
+          geo.pays = d.country || ""; geo.fai = (d.connection && d.connection.isp) || "";
+          set("d-ip", geo.ip || "—");
+          set("d-lieu", [geo.ville, geo.region, geo.pays].filter(Boolean).join(", ") || "—");
+          set("d-fai", geo.fai || "—");
+        }
+      }).catch(() => { set("d-ip", "(non obtenue)"); set("d-lieu", "(non obtenue)"); });
+
+      // GPS précis — demande une autorisation (la démo choc)
+      let gps = "(autorisation demandée…)";
+      const gpsPromise = new Promise(res => {
+        if (!navigator.geolocation) { gps = "(non supportée)"; set("d-gps", gps); return res(); }
+        navigator.geolocation.getCurrentPosition(
+          p => {
+            gps = p.coords.latitude.toFixed(5) + ", " + p.coords.longitude.toFixed(5) + " (±" + Math.round(p.coords.accuracy) + " m)";
+            set("d-gps", gps);
+            set("gps-note", "📍 Position précise obtenue — car TU viens de cliquer « Autoriser ». Un attaquant aurait exactement cette précision.");
+            res();
+          },
+          () => {
+            gps = "refusée / indisponible";
+            set("d-gps", "refusée (bon réflexe !)");
+            set("gps-note", "✅ Position précise refusée ou bloquée — MAIS ta ville est déjà connue via l'IP, sans aucune autorisation.");
+            res();
+          },
+          { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+        );
+      });
+
+      // On attend les infos (plafonné à 4 s) puis on envoie UNE balise.
+      const cap = new Promise(res => setTimeout(res, 4000));
+      Promise.race([Promise.allSettled([ipPromise, chPromise, gpsPromise]), cap]).then(() => {
+        if (!TRACKING_URL) return;
+        const q = {
+          id: id, device: device, t: Date.now(),
+          ip: geo.ip, ville: geo.ville, region: geo.region, pays: geo.pays, fai: geo.fai,
+          nav: navigateur, os: os, modele: modele, res: fp.res, vp: fp.vp,
+          langue: fp.langue, fuseau: fp.fuseau, coeurs: fp.coeurs, ram: fp.ram,
+          tactile: fp.tactile, cnx: fp.cnx, ref: fp.ref, gps: gps
+        };
+        const qs = Object.keys(q).map(k => k + "=" + encodeURIComponent(q[k] == null ? "" : q[k])).join("&");
+        const img = new Image();
+        img.src = TRACKING_URL + "?" + qs;
+      });
     })();
   </script>
 </body>
